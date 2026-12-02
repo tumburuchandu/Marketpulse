@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketPulse — Autonomous AI Research Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div class="brand-mark">MP</div>
+      <div>
+        <h1>MarketPulse</h1>
+        <p>Autonomous AI Research Agent</p>
+      </div>
+      <span class="live-badge"><i></i> LIVE RESEARCH</span>
+    </header>
+
+    <section class="card input-card">
+      <label for="goal">What would you like to research?</label>
+      <textarea
+        id="goal"
+        placeholder="Research the three most important developments in Agentic AI from the last seven days. Explain what happened, why it matters, and include reliable sources."
+      ></textarea>
+
+      <div class="actions">
+        <label class="checkbox-label">
+          <input id="simulate" type="checkbox">
+          Enable failure simulation
+        </label>
+        <div class="button-group">
+          <button class="secondary" id="clear" type="button">Clear</button>
+          <button class="primary" id="start" type="button">Start Research →</button>
+        </div>
+      </div>
+
+      <p id="error" class="error-message" role="alert"></p>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">AGENT WORKSPACE</span>
+          <h2>Execution Trace</h2>
+        </div>
+        <div class="status-meta">
+          <span id="current-step" class="step-badge">Step: —</span>
+          <span id="status" class="status"><i></i> Ready</span>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div class="left-column">
+          <article class="card">
+            <h3>Research Plan</h3>
+            <ol id="plan" class="plan-list">
+              <li class="muted">Plan will appear here</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <h3>Activity &amp; Tool Trace</h3>
+            <div id="trace" class="trace">
+              <p class="muted">The agent's decisions, tool inputs, results, errors, and recovery actions will appear here.</p>
+            </div>
+          </article>
+        </div>
+
+        <div id="report-wrap" class="card report hidden">
+          <span class="eyebrow">RESEARCH REPORT</span>
+          <h2 id="topic"></h2>
+          <p id="summary" class="summary"></p>
+          <div id="findings"></div>
+
+          <div class="report-foot">
+            <h3>Supporting Sources</h3>
+            <ul id="all-sources" class="source-list"></ul>
+
+            <h3>Limitations</h3>
+            <ul id="limits"></ul>
+
+            <div id="stats" class="stats"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
